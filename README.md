@@ -4,6 +4,8 @@
 [![ci](https://github.com/Junfei-Z/gmi-reel/actions/workflows/ci.yml/badge.svg)](https://github.com/Junfei-Z/gmi-reel/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/Junfei-Z/gmi-reel)](LICENSE)
 
+**English** | [简体中文](README.zh-CN.md)
+
 **Turn a README into a narrated launch video, using models on [GMI Cloud](https://www.gmicloud.ai) and frame-by-frame rendering with [HyperFrames](https://github.com/heygen-com/hyperframes).**
 
 ```
@@ -85,13 +87,13 @@ The planning prompt tells the model to use only facts from the README. It also b
 
 - **Composition.** `lib/compose.mjs` writes one HyperFrames `index.html`. Each scene is a timed clip, captions are timed clips, and a single paused GSAP timeline drives every animation. Fonts, GSAP and images are copied in, so the render makes no network calls and uses no `Math.random()` or clock time. Every frame is the same on every run.
 - **Render.** `hyperframes render` seeks each frame in headless Chrome and pipes it to FFmpeg.
-- **Audio.** `lib/mix.mjs` places each voice clip at its scene offset and fades the music in and out. It ducks the music under the voice with a sidechain compressor, normalises the mix to −16 LUFS, and muxes it as H.264 + AAC with `faststart`. That file posts to X as is.
+- **Audio.** `lib/mix.mjs` places each voice clip at its scene offset and fades the music in and out. It ducks the music under the voice with a sidechain compressor, normalises the mix to −16 LUFS, and muxes it as H.264 + AAC with `faststart`. That file posts to X as is. Music shorter than the video is slowed slightly to fit, keeping its pitch, and is looped only when it is far too short.
 - **B-roll.** Generated clips are about 6 seconds long. If a scene runs longer, the clip is slowed to fit, not looped.
 
 ## Development
 
 ```sh
-npm test      # 8 offline tests: storyboard rules, timing, captions, composition, GMI clients against a mock server
+npm test      # 9 offline tests: storyboard rules, timing, captions, composition, GMI clients against a mock server
 ```
 
 ## License
