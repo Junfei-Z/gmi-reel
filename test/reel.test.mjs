@@ -125,7 +125,12 @@ test("runJob submits, polls to success, and finds the media URL", async t => {
   process.env.GMI_QUEUE_URL = `${mock.url}/q`;
   const { runJob, mediaUrl } = await import(`../lib/gmi.mjs?q=${Date.now()}`);
   const job = await runJob("minimax-tts-speech-2.8-hd", { text: "hi", voice_id: "v" }, { intervalMs: 10 });
-  assert.equal(mediaUrl(job.outcome), "https://x/y.mp3");
+  assert.equal(mediaUrl(job.outcome, "audio"), "https://x/y.mp3");
+  // Video jobs return a thumbnail too; the video must win, wherever it sits.
+  const video = { thumbnail_image_url: "https://s/thumb.jpg", video_url: "https://s/clip.mp4" };
+  assert.equal(mediaUrl(video, "video"), "https://s/clip.mp4");
+  assert.equal(mediaUrl({ medias: [{ url: "https://s/a.jpg" }, { url: "https://s/b.mp4?sig=1" }] }, "video"), "https://s/b.mp4?sig=1");
+  assert.throws(() => mediaUrl({ thumbnail_image_url: "https://s/thumb.jpg" }, "video"), /no video URL/u);
   assert.equal(mock.seen[0].url, "/q/requests");
   assert.deepEqual(mock.seen[0].body, { model: "minimax-tts-speech-2.8-hd", payload: { text: "hi", voice_id: "v" } });
   assert.equal(mock.seen[0].auth, "Bearer test-key");
