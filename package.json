@@ -1,0 +1,53 @@
+{
+  "name": "gmi-reel",
+  "version": "0.1.0",
+  "description": "Turn a README into a narrated launch video: a storyboard drafted by a GMI Cloud chat model, voiceover, music and b-roll generated on GMI Cloud, rendered frame by frame with HyperFrames.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "gmi-reel": "bin/gmi-reel.mjs"
+  },
+  "exports": {
+    "./storyboard": "./lib/storyboard.mjs",
+    "./compose": "./lib/compose.mjs",
+    "./gmi": "./lib/gmi.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/Junfei-Z/gmi-reel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Junfei-Z/gmi-reel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Junfei-Z/gmi-reel/issues"
+  },
+  "keywords": [
+    "gmi-cloud",
+    "gmi",
+    "video",
+    "hyperframes",
+    "text-to-speech",
+    "tts",
+    "music-generation",
+    "text-to-video",
+    "launch-video",
+    "readme"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.9.104"
+  }
+}

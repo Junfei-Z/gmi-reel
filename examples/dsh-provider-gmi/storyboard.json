@@ -1,0 +1,87 @@
+{
+  "project": "dsh-provider-gmi",
+  "accent": "#2dd4bf",
+  "voice": "English_expressive_narrator",
+  "music": "Soft, warm instrumental background music for a calm tech product video: gentle felt piano, airy synth pads, light lo-fi beat, 85 BPM, hopeful and relaxed, no vocals",
+  "scenes": [
+    {
+      "type": "broll",
+      "prompt": "Slow cinematic dolly shot through a dark, minimal server hall; soft teal and violet light trails flow along the floor and converge into one glowing point; shallow depth of field, calm, elegant, no text, no logos, no people",
+      "kicker": "DeepSeek Harness × GMI Cloud",
+      "heading": "dsh-provider-gmi",
+      "sub": "GMI Cloud models, inside DeepSeek Harness",
+      "narration": "Meet dsh-provider-gmi. It brings models served by GMI Cloud's Inference Engine into DeepSeek Harness.",
+      "speech": "Meet D S H provider G M I. It brings models served by G M I Cloud's Inference Engine into DeepSeek Harness."
+    },
+    {
+      "type": "command",
+      "heading": "Install in one command",
+      "commands": ["dsh plugin --profile web add dsh-provider-gmi", "export GMI_API_KEY=<your GMI Cloud key>"],
+      "note": "A GMI Cloud route appears in the model picker.",
+      "narration": "Install it with one command, give DeepSeek Harness your GMI Cloud key, and a GMI Cloud route appears in the model picker.",
+      "speech": "Install it with one command, give DeepSeek Harness your G M I Cloud key, and a G M I Cloud route appears in the model picker."
+    },
+    {
+      "type": "cards",
+      "heading": "Seven coding-ready models",
+      "items": [
+        { "title": "DeepSeek V4.1 Flash", "meta": "1M ctx · off / high / max" },
+        { "title": "DeepSeek V4 Pro 0813", "meta": "1M ctx · off / high / max" },
+        { "title": "DeepSeek V4 Flash", "meta": "1M ctx · off / high" },
+        { "title": "Kimi K2.7 Code", "meta": "256K ctx · off / high" },
+        { "title": "GLM-5.3", "meta": "1M ctx · off / high" },
+        { "title": "Qwen3.8 Max", "meta": "256K ctx · off / high" },
+        { "title": "MiniMax M3", "meta": "1M ctx · off / high" }
+      ],
+      "narration": "You get seven coding-ready models, from DeepSeek V4.1 and Kimi K2.7 Code to GLM, Qwen and MiniMax.",
+      "speech": "You get seven coding-ready models, from DeepSeek V four point one and Kimi K two point seven Code, to G L M, Qwen, and MiniMax."
+    },
+    {
+      "type": "table",
+      "heading": "Each model's own reasoning switch",
+      "columns": ["Format", "Models", "off", "high / max"],
+      "rows": [
+        ["deepseek", "DeepSeek V4.1 · V4 Pro · V4 Flash", "thinking: disabled", "thinking: enabled + effort"],
+        ["zai", "Kimi K2.7 Code · GLM-5.3", "thinking: disabled", "thinking: enabled"],
+        ["qwen", "Qwen3.8 Max", "enable_thinking: false", "enable_thinking: true"],
+        ["openai", "MiniMax M3", "(nothing sent)", "reasoning_effort"]
+      ],
+      "narration": "Each vendor turns reasoning on and off a little differently. The plugin maps every model's own switch, so the reasoning picker just works."
+    },
+    {
+      "type": "terminal",
+      "heading": "A real agent run",
+      "title": "dsh headless · route gmi · Kimi K2.7 Code",
+      "lines": [
+        { "text": "$ dsh headless \"The tests in this repo fail. Run them, fix the bug in slugify.mjs, …\"", "kind": "cmd" },
+        { "text": "● bash   ls -la && cat package.json", "kind": "tool" },
+        { "text": "● read   slugify.mjs", "kind": "tool" },
+        { "text": "  ⎿ 5:  .replace(/[^a-z0-9]+/g, \"_\")", "kind": "out" },
+        { "text": "● read   slugify.test.mjs", "kind": "tool" },
+        { "text": "● bash   npm test", "kind": "tool" },
+        { "text": "  ⎿ AssertionError · # pass 0 · # fail 1", "kind": "out" },
+        { "text": "● edit   slugify.mjs", "kind": "tool" },
+        { "text": "● bash   npm test", "kind": "tool" },
+        { "text": "  ⎿ # pass 1 · # fail 0", "kind": "ok" },
+        { "text": "✔ Fixed slugify.mjs by replacing non-alphanumeric separators with - instead of _, and tests now pass.", "kind": "ok" }
+      ],
+      "narration": "Here is a real run on Kimi K2.7 Code. The agent runs the tests, reads the code, fixes the bug, and runs the tests again. All green.",
+      "speech": "Here is a real run on Kimi K two point seven Code. The agent runs the tests, reads the code, fixes the bug, and runs the tests again. All green."
+    },
+    {
+      "type": "image",
+      "heading": "Check it with your own key",
+      "src": "doctor.png",
+      "caption": "npx dsh-provider-gmi doctor",
+      "narration": "The built-in doctor runs a real tool-call loop on every model and reasoning level, with your own key. Sixteen out of sixteen passed."
+    },
+    {
+      "type": "cta",
+      "heading": "dsh-provider-gmi",
+      "lines": ["dsh plugin add dsh-provider-gmi", "github.com/Junfei-Z/dsh-provider-gmi"],
+      "handle": "Built on GMI Cloud · @gmi_cloud",
+      "narration": "dsh-provider-gmi is open source and on npm today. Try it with your GMI Cloud key.",
+      "speech": "D S H provider G M I is open source, and on npm today. Try it with your G M I Cloud key."
+    }
+  ]
+}
