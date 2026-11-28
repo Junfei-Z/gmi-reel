@@ -19,10 +19,17 @@ README.md ──► storyboard.json ──► voiceover + music + b-roll ──�
 | Music | `minimax-music-3.0` | an instrumental background track |
 | B-roll | `MiniMax-H3` (text-to-video) | footage for `broll` scenes |
 
-The video below was made with this tool, from the README of [dsh-provider-gmi](https://github.com/Junfei-Z/dsh-provider-gmi):
+<p align="center">
+  <a href="examples/gmi-reel/gmi-reel.mp4"><img src="examples/gmi-reel/preview.gif" width="720" alt="Preview of the gmi-reel launch video, made with gmi-reel"></a>
+</p>
+<p align="center"><i>▶ <a href="examples/gmi-reel/gmi-reel.mp4">Watch the 60-second video</a> (1080p, English voiceover, captions). gmi-reel made it from this README: the draft is <a href="examples/gmi-reel/storyboard.draft.json">storyboard.draft.json</a> and the reviewed version is <a href="examples/gmi-reel/storyboard.json">storyboard.json</a>.</i></p>
+
+### Example: a plugin launch video
+
+The same pipeline made the launch video for [dsh-provider-gmi](https://github.com/Junfei-Z/dsh-provider-gmi), a DeepSeek Harness plugin. That video is 75 seconds long and has seven scenes, including a replay of a real agent run:
 
 <p align="center">
-  <a href="examples/dsh-provider-gmi/dsh-provider-gmi.mp4"><img src="examples/dsh-provider-gmi/poster.png" width="720" alt="Frame from the dsh-provider-gmi launch video made with gmi-reel"></a>
+  <a href="examples/dsh-provider-gmi/dsh-provider-gmi.mp4"><img src="examples/dsh-provider-gmi/poster.png" width="600" alt="Frame from the dsh-provider-gmi launch video made with gmi-reel"></a>
 </p>
 <p align="center"><i>Click for the MP4. Its storyboard is <a href="examples/dsh-provider-gmi/storyboard.json">examples/dsh-provider-gmi/storyboard.json</a>.</i></p>
 
