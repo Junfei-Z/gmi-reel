@@ -1,0 +1,118 @@
+{
+  "accent": "#2dd4bf",
+  "voice": "English_expressive_narrator",
+  "music": "Soft, warm instrumental background music, gentle synth pads and light piano, slow tempo, calm and steady, no vocals",
+  "project": "gmi-reel",
+  "scenes": [
+    {
+      "type": "broll",
+      "prompt": "slow dolly through a dark server hall, cool teal light, shallow depth of field, quiet and calm",
+      "kicker": "README to launch video",
+      "heading": "gmi-reel",
+      "sub": "plan, voice, music, b-roll, render",
+      "narration": "Meet gmi-reel. It turns a README into a narrated launch video, using models on GMI Cloud and frame by frame rendering.",
+      "speech": "Meet gmi-reel. It turns a README into a narrated launch video, using models on G M I Cloud and frame by frame rendering."
+    },
+    {
+      "type": "title",
+      "kicker": "gmi-reel",
+      "heading": "Turn a README into a narrated launch video",
+      "sub": "One storyboard file decides the whole video",
+      "narration": "You start with a README. gmi-reel drafts a storyboard, and you review and edit it as text before anything is rendered."
+    },
+    {
+      "type": "table",
+      "heading": "Four GMI Cloud models, one video",
+      "columns": [
+        "Step",
+        "Model",
+        "What it produces"
+      ],
+      "rows": [
+        [
+          "Plan",
+          "deepseek-ai/DeepSeek-V4.1-Flash",
+          "storyboard.json: scenes, on-screen text, narration"
+        ],
+        [
+          "Voice",
+          "minimax-tts-speech-2.8-hd",
+          "one narration clip per scene"
+        ],
+        [
+          "Music",
+          "minimax-music-3.0",
+          "an instrumental background track"
+        ],
+        [
+          "B-roll",
+          "MiniMax-H3",
+          "footage for broll scenes"
+        ]
+      ],
+      "narration": "Four models do the work: one plans the storyboard, one voices it, one writes the music, and one generates b-roll."
+    },
+    {
+      "type": "command",
+      "heading": "Quick start",
+      "commands": [
+        "export GMI_API_KEY=...",
+        "npx gmi-reel plan README.md",
+        "npx gmi-reel make storyboard.json -o launch.mp4"
+      ],
+      "note": "Needs Node 22 or newer, ffmpeg, and a GMI Cloud API key.",
+      "narration": "You need Node twenty two or newer, ffmpeg, and a GMI Cloud API key. Plan drafts the storyboard; make builds the video.",
+      "speech": "You need Node twenty two or newer, F F mpeg, and a G M I Cloud A P I key. Plan drafts the storyboard; make builds the video."
+    },
+    {
+      "type": "terminal",
+      "title": "npx gmi-reel make",
+      "heading": "Each stage prints as it goes",
+      "lines": [
+        {
+          "text": "npx gmi-reel make storyboard.json -o launch.mp4",
+          "kind": "cmd"
+        },
+        {
+          "text": "b-roll",
+          "kind": "out"
+        },
+        {
+          "text": "voiceover",
+          "kind": "out"
+        },
+        {
+          "text": "music",
+          "kind": "out"
+        },
+        {
+          "text": "render",
+          "kind": "out"
+        },
+        {
+          "text": "mix",
+          "kind": "out"
+        }
+      ],
+      "narration": "Each stage prints as it runs: b-roll, voiceover, music, render, then mix. Generated media is cached, so after an edit only the scenes whose text changed are voiced again."
+    },
+    {
+      "type": "image",
+      "src": "sample-frame.png",
+      "heading": "Frame by frame",
+      "caption": "A frame from a video made with gmi-reel",
+      "narration": "Every frame is seeked in headless Chrome and piped to FFmpeg. The mix places each voice clip at its scene offset, ducks the music, and burns in captions."
+    },
+    {
+      "type": "cta",
+      "heading": "Make your own reel",
+      "lines": [
+        "npx gmi-reel plan README.md",
+        "npx gmi-reel make storyboard.json -o launch.mp4"
+      ],
+      "handle": "github.com/Junfei-Z/gmi-reel",
+      "narration": "gmi-reel is open source under the MIT license, and a community project. Read the README, write your storyboard, and make your own reel.",
+      "speech": "gmi-reel is open source under the M I T license, and a community project. Read the README, write your storyboard, and make your own reel."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "project": "gmi-reel",
+  "accent": "#a78bfa",
+  "voice": "English_expressive_narrator",
+  "music": "Gentle, uplifting instrumental background music: soft electric piano, warm round bass, brushed drums, 90 BPM, calm and optimistic, no vocals",
+  "scenes": [
+    {
+      "type": "broll",
+      "prompt": "Macro shot of glowing translucent film frames gliding past on a dark glossy surface, soft violet and teal light streaks, gentle camera drift, shallow depth of field, calm and elegant, no text, no logos, no people",
+      "kicker": "README → launch video",
+      "heading": "gmi-reel",
+      "sub": "Script, voice, music and b-roll on GMI Cloud",
+      "narration": "Meet gmi-reel. It turns a README into a narrated launch video, with every model running on GMI Cloud.",
+      "speech": "Meet G M I reel. It turns a README into a narrated launch video, with every model running on G M I Cloud."
+    },
+    {
+      "type": "table",
+      "heading": "Four GMI Cloud models, one video",
+      "columns": ["Step", "GMI Cloud model", "Produces"],
+      "rows": [
+        ["Plan", "DeepSeek-V4.1-Flash", "storyboard.json"],
+        ["Voice", "minimax-tts-speech-2.8-hd", "narration per scene"],
+        ["Music", "minimax-music-3.0", "background track"],
+        ["B-roll", "MiniMax-H3", "generated footage"]
+      ],
+      "narration": "Four models do the work: DeepSeek plans the storyboard, MiniMax speech voices it, MiniMax music scores it, and MiniMax H3 generates the b-roll.",
+      "speech": "Four models do the work: DeepSeek plans the storyboard, MiniMax speech voices it, MiniMax music scores it, and MiniMax H three generates the b-roll."
+    },
+    {
+      "type": "command",
+      "heading": "Two commands",
+      "commands": ["npx gmi-reel plan README.md", "npx gmi-reel make storyboard.json -o launch.mp4"],
+      "note": "In between, you review the storyboard as plain JSON.",
+      "narration": "Two commands. Plan drafts a storyboard from your README, you review it as plain JSON, and make turns it into a video."
+    },
+    {
+      "type": "terminal",
+      "heading": "Every stage, in order",
+      "title": "gmi-reel make storyboard.json",
+      "lines": [
+        { "text": "[gmi-reel] 1/5 b-roll (text-to-video)", "kind": "tool" },
+        { "text": "[gmi-reel] broll: d5df31339a7ce9c2.mp4 (cached)", "kind": "out" },
+        { "text": "[gmi-reel] 2/5 voiceover (text-to-speech)", "kind": "tool" },
+        { "text": "[gmi-reel] voice 1/7: 10.19s (cached)", "kind": "out" },
+        { "text": "[gmi-reel] voice 7/7: 8.53s (cached)", "kind": "out" },
+        { "text": "[gmi-reel] 3/5 music", "kind": "tool" },
+        { "text": "[gmi-reel] music: 64.3s (cached)", "kind": "out" },
+        { "text": "[gmi-reel] 4/5 composition + HyperFrames render", "kind": "tool" },
+        { "text": "  100%  Render complete · 1m 15.8s video", "kind": "out" },
+        { "text": "[gmi-reel] 5/5 mix + mux", "kind": "tool" },
+        { "text": "[gmi-reel] done: dsh-provider-gmi.mp4 (75.8s, 7 scenes)", "kind": "ok" }
+      ],
+      "narration": "Each stage prints as it runs. Generated media is cached, so after an edit only the scenes whose text changed are voiced again."
+    },
+    {
+      "type": "image",
+      "heading": "Rendered frame by frame",
+      "src": "sample-frame.png",
+      "caption": "A frame from the dsh-provider-gmi launch video, made with gmi-reel",
+      "narration": "HyperFrames seeks every frame in headless Chrome. The mix ducks the music under the voice, and captions are burned in for muted autoplay."
+    },
+    {
+      "type": "cta",
+      "heading": "gmi-reel",
+      "lines": ["npx gmi-reel plan README.md", "github.com/Junfei-Z/gmi-reel"],
+      "handle": "Built on GMI Cloud · @gmi_cloud",
+      "narration": "gmi-reel is open source. Point it at your README, and make your own launch video on GMI Cloud.",
+      "speech": "G M I reel is open source. Point it at your README, and make your own launch video on G M I Cloud."
+    }
+  ]
+}
